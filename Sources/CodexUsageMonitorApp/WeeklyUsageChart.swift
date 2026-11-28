@@ -124,7 +124,7 @@ struct WeeklyUsageChart: View {
                         }
                 }
             }
-            .frame(height: 120)
+            .frame(height: 100)
             if let inspectedSample {
                 Text("\(Self.timestamp(inspectedSample.observedAt)) · \(inspectedSample.remainingPercent)% remaining")
                     .font(.caption2.monospacedDigit()).foregroundStyle(.secondary)

@@ -13,7 +13,7 @@ struct UsagePanel: View {
     var maximumHeightOverride: CGFloat? = nil
 
     private let minimumPanelHeight: CGFloat = 220
-    private let panelChromeHeight: CGFloat = 112
+    private let panelChromeHeight: CGFloat = 100
 
     private var maximumPanelHeight: CGFloat {
         if let maximumHeightOverride { return maximumHeightOverride }
@@ -87,7 +87,8 @@ struct UsagePanel: View {
             .help("Refresh usage")
             .accessibilityLabel("Refresh usage")
         }
-        .padding(14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
     }
 
     @ViewBuilder
@@ -112,7 +113,7 @@ struct UsagePanel: View {
     private var content: some View {
         if let snapshot = model.snapshot {
             ScrollView {
-                VStack(spacing: 10) {
+                VStack(spacing: 8) {
                     CreditsBalanceCard(balance: snapshot.creditBalance, isStale: hasRefreshFailure)
                     ResetCreditsCard(summary: snapshot.resetCredits)
                     ForEach(Array(snapshot.limits.prefix(2))) { limit in
@@ -129,7 +130,7 @@ struct UsagePanel: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .padding(.vertical, 8)
                 .background {
                     GeometryReader { proxy in
                         Color.clear.preference(
@@ -191,10 +192,10 @@ struct UsagePanel: View {
             let alertHeight: CGFloat = (
                 limit.rateLimitReachedType != nil || limit.spendControlReached == true
             ) ? 31 : 0
-            let chartHeight: CGFloat = limit.windows.contains { $0.windowDurationMins == 7 * 24 * 60 } ? 205 : 0
-            return total + 106 + additionalWindows + alertHeight + chartHeight
+            let chartHeight: CGFloat = limit.windows.contains { $0.windowDurationMins == 7 * 24 * 60 } ? 181 : 0
+            return total + 102 + additionalWindows + alertHeight + chartHeight
         }
-        let resetCreditsHeight: CGFloat = 66 + CGFloat(max((snapshot.resetCredits?.credits?.count ?? 1) - 1, 0)) * 18
+        let resetCreditsHeight: CGFloat = 62 + CGFloat(max((snapshot.resetCredits?.credits?.count ?? 1) - 1, 0)) * 18
 
         let hasErrorBanner: Bool
         if case .failed = model.state {
@@ -203,9 +204,9 @@ struct UsagePanel: View {
             hasErrorBanner = false
         }
         let itemCount = snapshot.limits.count + 1 + 1 + (hasErrorBanner ? 1 : 0)
-        let spacing = CGFloat(max(itemCount - 1, 0)) * 10
+        let spacing = CGFloat(max(itemCount - 1, 0)) * 8
         let errorBannerHeight: CGFloat = hasErrorBanner ? 44 : 0
-        return 20 + 84 + cardHeight + resetCreditsHeight + spacing + errorBannerHeight
+        return 16 + 80 + cardHeight + resetCreditsHeight + spacing + errorBannerHeight
     }
 
     private var footer: some View {
@@ -227,7 +228,7 @@ struct UsagePanel: View {
         }
         .font(.caption)
         .padding(.horizontal, 14)
-        .padding(.vertical, 10)
+        .padding(.vertical, 8)
     }
 
     @ViewBuilder
@@ -404,7 +405,7 @@ private struct LimitCard: View {
                     .foregroundStyle(.red)
             }
         }
-        .padding(12)
+        .padding(10)
         .background(.background.opacity(0.68), in: RoundedRectangle(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12)
@@ -535,7 +536,7 @@ private struct ResetCreditsCard: View {
                     .minimumScaleFactor(0.82)
             }
         }
-        .padding(12)
+        .padding(10)
         .background(.background.opacity(0.68), in: RoundedRectangle(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12)

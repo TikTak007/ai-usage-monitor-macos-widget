@@ -31,7 +31,7 @@ enum UsagePaceTracker {
             NSApp.appearance = NSAppearance(named: appearance)
             let model = UsageViewModel()
             update(model, count: 3, extra: false)
-            let host = NSHostingView(rootView: UsagePanel(model: model, maximumHeightOverride: 900)
+            let host = NSHostingView(rootView: UsagePanel(model: model, maximumHeightOverride: 580)
                 .environment(\.colorScheme, scheme).environment(\.locale, Locale(identifier: "en_US")))
             let window = NSWindow(contentRect: NSRect(x: 100, y: 100, width: 360, height: 900),
                 styleMask: [.borderless], backing: .buffered, defer: false)
@@ -42,6 +42,9 @@ enum UsagePaceTracker {
             settle(host)
             verify(host, window: window, fits: true, label: "three-expiries-credit-pace-forecast-\(name)")
             if let output { try save(host, to: output.appendingPathComponent("menu-\(name).png")) }
+            host.rootView = UsagePanel(model: model, maximumHeightOverride: 900)
+                .environment(\.colorScheme, scheme).environment(\.locale, Locale(identifier: "en_US"))
+            settle(host)
             update(model, count: 0, extra: false)
             settle(host)
             verify(host, window: window, fits: true, label: "zero-reset-shrink-\(name)")
